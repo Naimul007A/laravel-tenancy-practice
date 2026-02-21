@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 foreach (config('tenancy.central_domains') as $domain) {
     Route::domain($domain)->group(function () {
         Route::get('/', function () {
-            return view('welcome');
+            return "Welcome to the central domain. <a href='" . route('create-tenant') . "'>Create Tenant</a>";
         })->name('home');
         Route::get('/create-tenant', function () {
             $tenant     = new \App\Models\Tenant();
