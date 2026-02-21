@@ -24,6 +24,10 @@ Route::middleware([
     InitializeTenancyByDomain::class,
 ])->group(function () {
     Route::get('/', function () {
-        return 'This is your multi-tenant application. The id of the current tenant is ' . tenant('id');
+        $products = \App\Models\Product::all();
+        return view('welcome', compact('products'));
+    })->name('home');
+    Route::get('/db', function () {
+        return DB::connection()->getDatabaseName();
     });
 });
